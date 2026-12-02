@@ -1,20 +1,28 @@
 /* This template is populated with the version and exact assets of the static export. */
 const version = "__BUILD__";
+const checksum = "__CHECKSUM__";
 const assets = ["__ASSETS__"];
 const prefix = "pdf-studio-static-" + self.registration.scope + "-";
 const name = prefix + version;
-const paths = new Set(assets);
+const paths = new Set(assets.map(entry => entry[0]));
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(name);
       try {
-        for (let i = 0; i < assets.length; i += 24) {
-          await cache.addAll(
-            assets
-              .slice(i, i + 24)
-              .map((path) => new Request(path, { cache: "reload" })),
-          );
+        const response = await fetch("/offline-" + checksum + ".bin", {cache:"no-store"});
+        if (!response.ok) throw Error("Offline bundle download failed.");
+        const data = await response.arrayBuffer();
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+        if (Array.from(digest, n => n.toString(16).padStart(2, "0")).join("") !== checksum) {
+          throw Error("Offline bundle failed its integrity check.");
+        }
+        for (let i = 0; i < assets.length; i += 16) {
+          await Promise.all(assets.slice(i, i + 16).map(([url, type, start, length]) =>
+            cache.put(url, new Response(new Uint8Array(data, start, length), {
+              headers: {"Content-Type":type, "X-Content-Type-Options":"nosniff", "Referrer-Policy":"no-referrer"},
+            })),
+          ));
         }
       } catch (error) {
         await caches.delete(name);

@@ -15,9 +15,9 @@ test("cold-launches offline and processes previously unopened tools without acco
   expect(
     manifest.icons.some((icon: { sizes: string }) => icon.sizes === "512x512"),
   ).toBe(true);
-  await expect(page.getByText("Ready offline", { exact: true })).toBeVisible({
-    timeout: 60_000,
-  });
+  const readiness = page.locator(".offlinebadge");
+  await expect(readiness).not.toHaveText("Preparing offline tools…", { timeout: 60_000 });
+  await expect(readiness).toHaveText("Ready offline");
   const toolLinks = await page
     .locator(".launchtool")
     .evaluateAll((links) =>
