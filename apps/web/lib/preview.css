@@ -1,0 +1,29 @@
+.sheetpreview {
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 12px;
+}
+.sheetpreview canvas {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #c4cbd6;
+  display: block;
+}
+.sheetpreview .toolbar {
+  margin: 0 0 10px;
+}
+.sheetpreview .toolbar strong {
+  font-size: 14px;
+  margin-right: auto;
+}
+.sheetpreview .toolbar button {
+  font-size: 13px;
+  padding: 4px 8px;
+}
+textarea {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 80px;
+}

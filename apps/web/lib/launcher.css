@@ -1,0 +1,136 @@
+.appbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.barinner {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 72px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.barinner nav {
+  display: flex;
+  gap: 8px;
+}
+.baritem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 58px;
+  min-height: 55px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.baritem:hover,
+.baritem:focus-visible {
+  background: var(--bg);
+}
+.baritem svg {
+  width: 21px;
+  height: 21px;
+}
+.offlinebadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.offlinebadge svg {
+  flex: none;
+}
+.installhelp {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 22px 16px;
+}
+.launch {
+  max-width: 1120px;
+  padding-bottom: 48px;
+}
+.launch h1 {
+  margin: 30px 0 18px;
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -0.045em;
+}
+.launcher .search {
+  max-width: 560px;
+}
+.launcher .filters {
+  margin: 16px 0 24px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.toolgroup {
+  margin: 24px 0;
+}
+.toolgroup h2 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+}
+.launchgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+.launchtool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 16px 6px 12px;
+  min-height: 90px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.launchtool .tile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.launchtool:hover,
+.launchtool:focus-visible {
+  border-color: #7797ad;
+}
+@media (max-width: 620px) {
+  .barinner {
+    width: calc(100% - 24px);
+    gap: 8px;
+  }
+  .barinner nav {
+    gap: 2px;
+  }
+  .baritem {
+    min-width: 47px;
+  }
+  .launchgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .launchtool {
+    font-size: 12px;
+  }
+  .offlinebadge {
+    max-width: 148px;
+  }
+  .launch h1 {
+    margin: 22px 0 16px;
+  }
+}

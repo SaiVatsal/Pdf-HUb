@@ -1,0 +1,43 @@
+{
+  "name": "@pdf-studio/web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "predev": "node scripts/assets.mjs",
+    "dev": "next dev --webpack",
+    "prebuild": "node scripts/assets.mjs",
+    "build": "next build --webpack",
+    "start": "serve out",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx --test tests/engine.test.ts tests/workflows.test.ts",
+    "e2e": "playwright test",
+    "postbuild": "node scripts/offline-build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.577.0",
+    "next": "^16.0.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "^6.2.108",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.0.0",
+    "prettier": "^3.10.1",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  }
+}
